@@ -94,6 +94,12 @@ const OrganizationPage = () => {
         sortable: true,
       },
       {
+        key: "table_count",
+        label: "Jumlah Tabel",
+        sortable: false,
+        render: (row) => row.table_count ?? 0,
+      },
+      {
         key: "actions",
         label: "Actions",
         sortable: false,

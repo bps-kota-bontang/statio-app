@@ -1,6 +1,7 @@
 export type Organization = {
   id: string;
   name: string;
+  table_count?: number;
 };
 
 export type CreateOrganizationRequest = {
