@@ -46,7 +46,16 @@ const TableOverviewPage = () => {
   const { data: organizations } = useOrganizations();
 
   const table = useDataTable<TableList>();
-  const { data, isLoading, mutate } = useTables(table);
+  const readyTableParams = {
+    ...table,
+    filters: {
+      ...table.filters,
+      is_aggregated: ["false"],
+      is_deprecated: ["false"],
+      is_show: ["true"],
+    },
+  };
+  const { data, isLoading, mutate } = useTables(readyTableParams);
   const { data: labels } = useTableLables();
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
   const [selectedTableForDownload, setSelectedTableForDownload] = useState<
